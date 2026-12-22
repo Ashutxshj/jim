@@ -2,6 +2,16 @@
 
 Read this file first before writing or changing any code in this repository.
 
+## Client Identity vs. Inspiration Boundary (READ FIRST)
+- **THE WEBSITE YOU ARE BUILDING IS 100% FOR:** **Jim's Delhi Club** (Dundee, Scotland)
+  - Address: `72 Albert Street, Dundee, DD4 6QH, Scotland` (Stobswell)
+  - Instagram: `https://www.instagram.com/jims_delhi_club/` (`@jims_delhi_club`)
+  - Research sources to rely on: [`context.md`](./context.md) (synthesizing Instagram lead, *The Courier* review, *The Skinny*, *Harden's*, Food Standards Agency Pass `14 May 2026`, and local directories)
+- **BURMA BURMA (`sample/`) IS UI/UX INSPIRATION ONLY:**
+  - Study only its **layout rhythm, warm hospitality pacing, clear navigation, divider strips, and mobile drawer hierarchy**.
+  - **NEVER** include any Burma Burma name, mascot, Burmese/tea-room copy, Khow Suey references, Indian city names, newsletter popup, reservation modal, images, or code anywhere in the Jim's Delhi Club website.
+  - Every headline, dish clue, link, address, color choice (storefront green + restrained burnt orange), and CTA on the finished site must belong **exclusively to Jim's Delhi Club in Dundee**.
+
 ## Project Summary
 We are building a **responsive, original concept website** for **Jim's Delhi Club** (`72 Albert Street, Dundee, DD4 6QH, Scotland`, Instagram `@jims_delhi_club`) as part of the **Logout Spells Tech Intern Assignment**.
 
