@@ -11,12 +11,12 @@ import { ExternalSymbol, InstagramSymbol, ShieldSymbol } from "@/components/Symb
 export default function HomePage() {
   return (
     <>
-      {/* 1. HOME / HERO: Grand restaurant entrance backdrop, dark scrim, custom crest, clear CTAs */}
+      {/* 1. HOME / HERO: Full-bleed food spread backdrop, dark scrim, custom crest, clear CTAs */}
       <section id="home" className="hero-banner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/hero-restaurant.jpg"
-          alt="Warmly lit restaurant interior with forest-green archways, terracotta walls, and glowing brass pendant lamps"
+          src="/images/hero-spread.jpg"
+          alt="Spread of Indian street-food naanwiches, kati rolls, chutneys, and mango lassi"
           className="hero-bg-photo"
           loading="eager"
         />
