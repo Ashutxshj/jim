@@ -22,18 +22,18 @@
 - [ ] Download 5 to 8 high-quality royalty-free food photographs from Unsplash/Pexels (links in `context.md`), resize/convert to `.webp`, save in `public/images/` (and optionally grab a short muted royalty-free Indian food video clip from Pexels for `public/videos/` if not using the picture marquee). Track credits for the footer.
 - [ ] Create typed `src/data/jimsData.ts` encoding verification status (`verified` / `reported` / `historical` / `conflicting`) directly on menu and hours data.
 
-## Phase 4: Build Responsive UI (Next, ~3 to 4 hrs)
+## Phase 4: Build Responsive UI (Lean Assignment Scope, ~3 to 4 hrs)
+> **Scope rule:** Build **only the 5 homepage sections asked for in Step 2** (Home/Hero, About, Menu, Visit Us, Contact & Action) plus minimal footer-only `/terms` and `/privacy` routes. No extra pages or filler sections.
+
 - [ ] Build `src/app/loading.tsx` and `SkeletonImage` component (aspect-ratio locked `#E2D9C6` skeleton loader, zero CLS, respects `prefers-reduced-motion`).
 - [ ] Build slim honest concept notice strip (`Concept project for Logout Spells. Not the official Jim's Delhi Club website.`).
-- [ ] Build sticky `Navbar` (logo top-left links to `/`, 3 to 4 links, 1 primary CTA, `>= 48px` mobile drawer targets, `Escape` closes drawer).
-- [ ] Build `Hero` (single all-out `<h1>`, dark overlay/box/floor fade where text overlays imagery, 1 primary solid button + 1 quiet link, paired with **`PhotoMarquee`** of illustrative food photos or optional compressed muted royalty-free video loop).
-- [ ] Build flat hairline `FactStrip` (no dot grids, no emojis, no icon spam).
-- [ ] Build `About` 50/50 split grounded strictly in verified press (James Ferrie, lockdown meal kits, late-2021 Albert Street).
-- [ ] Build `MenuPreview` as a filterable **hairline editorial ledger** (NOT 3 cards in a row, NOT bento grid) with clear *Past Favourites / Illustrative* banner.
-- [ ] Build `HowItWorks` ("Before You Queue") as a 2x2 hairline ruled grid (no left-border stripes, no checkmark bullets).
-- [ ] Build `TrustStrip` (FSA Pass 14 May 2026 + press ledger + progressive-disclosure `<details>` verification accordion).
-- [ ] Build `VisitUs` (address copy button with inline confirmation + Google Maps link + Instagram link + hours table flagging Friday conflict).
-- [ ] Build **`/terms` (`src/app/terms/page.tsx`)** and **`/privacy` (`src/app/privacy/page.tsx`)** complete legal pages.
+- [ ] Build sticky `Navbar` (logo top-left links to `/`, anchors `About`, `Menu`, `Visit`, `Contact`, 1 primary CTA, `>= 48px` mobile drawer targets, `Escape` closes drawer).
+- [ ] Build **1. Home / Hero** (`#home`): single all-out `<h1>`, dark overlay/box/floor fade where text overlays imagery, 1 primary solid button + 1 quiet link, paired with **`PhotoMarquee`** of illustrative food photos or optional compressed muted royalty-free video loop.
+- [ ] Build **2. About** (`#about`): short 50/50 split grounded strictly in verified press (James Ferrie, lockdown meal kits, late-2021 Albert Street, walk-in only, ~4 seats, no delivery apps, FSA Pass 14 May 2026) + optional `<details>` source note accordion.
+- [ ] Build **3. Menu** (`#menu`): filterable **hairline editorial ledger** (NOT 3 cards in a row, NOT bento grid) with clear *Past Favourites / Illustrative* banner.
+- [ ] Build **4. Visit Us** (`#visit`): address (`72 Albert Street, Dundee, DD4 6QH`), Google Maps directions link, and ruled hours table flagging the Friday 17:00 vs 18:00 conflict.
+- [ ] Build **5. Contact & Action** (`#contact`): verified links only (`@jims_delhi_club` Instagram, Google Maps directions, copy address with inline confirmation) and honest note that no public phone, email, or delivery apps are listed.
+- [ ] Build minimal footer-only **`/terms` (`src/app/terms/page.tsx`)** and **`/privacy` (`src/app/privacy/page.tsx`)** legal pages (required by Anti-AI Rules #28 and #29).
 - [ ] Build deep green `Footer` (navigation, `/terms`, `/privacy`, concept disclaimer, photo/video attribution).
 
 ## Phase 5: Polish, Rule Audits & Visual QA (Next, ~1.5 hrs)

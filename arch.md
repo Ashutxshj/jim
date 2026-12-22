@@ -59,17 +59,15 @@ jims-delhi-club/
         ├── data/
         │   └── jimsData.ts    # Typed facts, hours (conflict flagged), menu clues, sources
         └── components/
-            ├── Navbar.tsx     # Standard top nav (<=5 links, logo top-left -> /, mobile drawer)
-            ├── Footer.tsx     # Deep green footer with /terms, /privacy, credit, disclaimer
+            ├── Navbar.tsx        # Minimal sticky header (Home, About, Menu, Visit, Contact)
+            ├── Footer.tsx        # Deep green footer with /terms, /privacy, credit, disclaimer
             ├── SkeletonImage.tsx # Aspect-locked image wrapper with calm skeleton loader
             ├── PhotoMarquee.tsx  # Smooth picture marquee strip (pauses on hover & reduced motion)
-            ├── Hero.tsx       # Editorial hero with PhotoMarquee OR optional muted loop video
-            ├── FactStrip.tsx  # Subtle flat ruled fact bar (no dot grids, no emojis, no icons)
-            ├── About.tsx      # 50/50 split story (James Ferrie, 2021, Stobswell)
-            ├── MenuPreview.tsx# Filterable hairline ledger list (no 3-card row / no bento)
-            ├── HowItWorks.tsx # 2x2 hairline ruled grid (no 3-card row, no left stripes)
-            ├── TrustStrip.tsx # Editorial press ledger + FSA Pass (14 May 2026) + accordion notes
-            └── VisitUs.tsx    # Address, copy button, Maps link, hours table, conflict note
+            ├── Hero.tsx          # 1. HOME / HERO (PhotoMarquee OR optional muted loop video)
+            ├── About.tsx         # 2. ABOUT (short grounded story + walk-in/FSA Pass facts)
+            ├── MenuPreview.tsx   # 3. MENU (filterable hairline ledger, labelled illustrative)
+            ├── VisitUs.tsx       # 4. VISIT US (address, directions, hours + conflict note)
+            └── ContactAction.tsx # 5. CONTACT & ACTION (Instagram, Maps, copy address; no fake phone/apps)
 ```
 
 ---
@@ -113,29 +111,21 @@ Honouring both **Jim's real Albert Street storefront colours** and **rules/ui-de
 
 ---
 
-## 5. Layout Architecture (Anti-AI Compliant)
+## 5. Exact Assignment Scope (Lean Single-Page + Legal Routes Only)
 
-Avoid 3-cards-in-a-row and bento mosaics. Use calm, asymmetric editorial layouts inspired by Burma Burma's pacing while chunking groups to `3 to 5` items (Miller's Law):
+Keep the build **strictly scoped to the Logout Spells assignment brief**. Do **NOT** invent extra marketing pages (no Blog, Recipes, Shop, Press page, Catering, Careers, Newsletter band, or Locations directory) and do **NOT** pad the homepage with filler sections.
 
-1. **Slim Concept Notice Bar:** Plain tonal bar (`Concept project for Logout Spells. Not the official Jim's Delhi Club website.`).
-2. **Sticky Navbar (`64px` desktop / `56px` mobile, `<= 5` controls):**
-   - Left: Wordmark linking to `/` (`Jakob's Law`).
-   - Center (desktop): `Story`, `Menu`, `Visit`.
-   - Right: Single primary CTA button (`Plan Your Visit` or `@jims_delhi_club`, `>= 44px` tall, `Hick's Law`).
-   - Mobile: Standard hamburger button (`48x48px`) opening a full-height green drawer with `Escape` close support.
-3. **Hero (`/`):** Editorial hero featuring the single all-out `<h1>`, concise copy, 1 solid primary CTA + 1 quiet underline secondary link, paired with a **smooth horizontal picture marquee** (`PhotoMarquee` of royalty-free Indian street-food `.webp` images with `SkeletonImage` loaders) **or** an optional muted, compressed royalty-free Indian restaurant loop video with poster fallback and `prefers-reduced-motion` static fallback. Always include a quiet caption noting *"Illustrative imagery"*.
-4. **Fact Strip:** Hairline-bordered horizontal strip separated by middle dots (`Walk-in only`, `Around 4 counter seats`, `No delivery apps`, `FSA Pass: 14 May 2026`).
-5. **Story (`#story`):** 50/50 split grounded strictly in verified press (James Ferrie, lockdown meal kits, late-2021 Albert Street shop, green exterior, orange and blue interior).
-6. **Rotating Menu Preview (`#menu`):**
-   - Honest disclosure banner (flat bordered band, no left stripe) explaining menus rotate and items below are past press clues.
-   - Filter tabs (`All`, `Handhelds`, `Curries`, `Sides and Drinks`, `48px` mobile height, identical footprint across states).
-   - **Hairline Editorial Ledger List** (single column on mobile, clean 2-column tabular ledger on desktop, `1px` bottom borders) showing dish name, clue description, price note, dietary note, and verification tag.
-7. **Before You Queue (`#how-it-works`):** Structured **2-row × 2-column ruled ledger** (4 facts: *Walk-ins only*, *Tiny counter*, *No delivery apps*, *Sells out fast*) separated by thin `1px` lines. Zero icon clutter, zero 3-card row.
-8. **Press and Hygiene Verification:** Clean horizontal typographic ledger citing *The Courier*, *The Skinny*, *Harden's*, and **FSA / Dundee City Council Pass (14 May 2026)**, plus a progressive-disclosure `<details>` accordion for the full *"Verified vs. needs checking"* source breakdown.
-9. **Visit Us (`#visit`):** 2-column split:
-   - Left: Address (`72 Albert Street, Dundee, DD4 6QH`), `Copy Address` button (with clean inline confirmation), `Open in Google Maps` link, `@jims_delhi_club` link, and explicit *no phone or email publicly listed* note.
-   - Right: Ruled opening hours table clearly flagging the **Friday 17:00 vs 18:00 directory conflict** and advising visitors to check Instagram before travelling.
-10. **Footer (`#102A1F`):** Wordmark, short navigation (`Story`, `Menu`, `Visit`, `Terms of Service`, `Privacy Policy`), concept disclaimer, and Unsplash/Pexels photography attribution.
+The main page (`/`) has **exactly the 5 content sections asked for in Step 2** (plus minimal header and footer, and subtle concept disclosure):
+
+1. **Navbar (`64px` desktop / `56px` mobile):** Wordmark top-left linking to `/`, anchor links (`About`, `Menu`, `Visit`, `Contact`), and single primary CTA (`@jims_delhi_club`, `>= 44px`). Mobile collapses to a standard hamburger drawer (`>= 48px` targets, `Escape` closes).
+2. **HOME / HERO (`#home`):** Single all-out `<h1>`, concise identity line, 1 solid primary CTA (`Visit Us`) + 1 quiet secondary link (`View Menu`), paired with a **smooth horizontal picture marquee** (`PhotoMarquee` of royalty-free Indian street-food `.webp` photos with `SkeletonImage` loaders) **or** an optional muted compressed royalty-free Indian restaurant loop video with poster fallback. Always include a quiet caption noting *"Illustrative imagery"*.
+3. **ABOUT (`#about`):** Short, research-grounded 50/50 split introducing James Ferrie, lockdown meal kits, late-2021 Albert Street opening, green exterior, orange and blue interior, and essential real-world context woven in naturally (walk-in only, around 4 counter seats, no delivery apps, FSA / Dundee City Council Pass on 14 May 2026). Optional `<details>` accordion for the verified vs. needs-checking source notes (Progressive Disclosure).
+4. **MENU (`#menu`):** Clear flat disclosure banner stating menus rotate and items below are historical/illustrative clues, simple filter tabs (`All`, `Handhelds`, `Curries`, `Sides and Drinks`, identical footprint across states), and a **hairline editorial ledger list** (no 3-card row, no bento grid).
+5. **VISIT US (`#visit`):** 2-column split with address (`72 Albert Street, Dundee, DD4 6QH`), Google Maps directions link, and ruled opening hours table flagging the **Friday 17:00 vs 18:00 directory conflict** plus a reminder to check Instagram before travelling.
+6. **CONTACT & ACTION (`#contact`):** Clean, honest action band featuring only verified channels: **`@jims_delhi_club` on Instagram**, **Get Directions (Google Maps)**, and **Copy Address** (inline confirmation). Explicitly states no public phone number, email, booking form, or delivery app ordering is listed.
+7. **Footer (`#102A1F`):** Wordmark, anchor links (`About`, `Menu`, `Visit`, `Contact`), minimal legal links (`Terms of Service`, `Privacy Policy`), concept disclaimer, and Unsplash/Pexels attribution.
+
+*Minimal separate routes kept solely for Anti-AI-Look Rules #28 and #29:* **`/terms`** and **`/privacy`** (linked quietly in the footer only, never cluttering the top nav).
 
 ---
 

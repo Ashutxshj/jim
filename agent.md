@@ -69,6 +69,16 @@ We are building a **responsive, original concept website** for **Jim's Delhi Clu
 
 ---
 
+## Strict Scope: Assignment Pages & Sections ONLY
+Build **only what the Logout Spells brief asks for**. Do **NOT** add extra pages or filler sections (no Blog, Recipes, Shop, Press page, Catering, Careers, Newsletter band, Locations page, or Notice Board poster cards).
+- Main homepage (`/`) contains **only the 5 required sections**:
+  1. **Home / Hero** (`#home`)
+  2. **About** (`#about`, including natural mention of walk-in only, ~4 seats, no delivery apps, FSA Pass `14 May 2026`, and an optional `<details>` source note)
+  3. **Menu** (`#menu`, filterable hairline ledger, clearly labelled illustrative/historical)
+  4. **Visit Us** (`#visit`, address, directions, reported hours + Friday conflict warning)
+  5. **Contact & Action** (`#contact`, verified links only: `@jims_delhi_club`, Google Maps directions, copy address)
+- Minimal footer-only legal routes (to satisfy `rules/anti-ai-look-rules.md` Rules #28 and #29 without adding nav clutter): **`/terms`** and **`/privacy`**.
+
 ## Codex Build Workflow
 1. Read `context.md`, `arch.md`, `plan.md`, all 3 files in `rules/`, and inspect every file in `sample/` (including both `.png` screenshots).
 2. Scaffold **Next.js (App Router, TypeScript, Tailwind CSS v4, `src/` directory)** in this repo root (keep `.md` docs, `rules/`, and `sample/` intact). Do **NOT** install `lucide-react`. Load `Source Serif 4` and `Source Sans 3` via `next/font/google`.
