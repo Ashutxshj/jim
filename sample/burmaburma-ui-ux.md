@@ -73,4 +73,4 @@
 - **DO include a real, scannable menu preview:** Burma Burma's `/our-food` page had only story copy with zero dishes or prices.
 - **NO broken/clipped live Instagram iframes on mobile:** Link cleanly to `@jims_delhi_club` with reliable responsive layouts instead.
 - **NO fake booking modal:** Jim's is walk-in only (~4 seats, no bookings).
-- **NO heavy autoplay video hero:** Optimize local `.webp` assets with aspect-locked skeleton loaders (`rules/anti-ai-look-rules.md` Rule #30).
+- **Hero media alternative:** Replace Burma Burma's heavy autoplay video with either a **smooth picture marquee** of optimized local `.webp` photos (preferred) or a short, compressed, muted royalty-free Indian restaurant loop video with poster + skeleton loader (`rules/anti-ai-look-rules.md` Rule #30) and `prefers-reduced-motion` fallback.

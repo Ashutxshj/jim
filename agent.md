@@ -8,7 +8,7 @@ We are building a **responsive, original concept website** for **Jim's Delhi Clu
 ## Required Reading (Read Before Coding)
 1. **[`context.md`](./context.md)**: Full researched dossier on Jim's Delhi Club (verified facts, press clues, conflicting hours, menu clues, FSA hygiene inspection `14 May 2026`, and verified royalty-free image search links).
 2. **[`answer.md`](./answer.md)**: Assignment answers to the 3 "Before You Start Building" prompts, verified vs unverified matrix, and short build note draft.
-3. **[`arch.md`](./arch.md)**: Technical architecture, recommended stack (`Vite + React + TypeScript + Tailwind CSS v4`), exact folder structure, HSB-derived design tokens, routes (`/`, `/terms`, `/privacy`), skeleton loaders, and data schema.
+3. **[`arch.md`](./arch.md)**: Technical architecture, **Next.js (App Router, TypeScript) + Tailwind CSS v4**, exact folder structure, HSB-derived design tokens, routes (`/`, `/terms`, `/privacy`), picture marquee / optional royalty-free video hero, skeleton loaders, and data schema.
 4. **[`plan.md`](./plan.md)**: End-to-end checklist from scaffold through build, QA, deploy, and submit.
 5. **[`rules/`](./rules/) (BINDING DESIGN AND ANTI-AI-LOOK CONSTRAINTS):**
    - **[`rules/anti-ai-look-rules.md`](./rules/anti-ai-look-rules.md)**: 30-item checklist of banned AI template tells. **Zero exceptions.**
@@ -61,9 +61,9 @@ We are building a **responsive, original concept website** for **Jim's Delhi Clu
 
 ## Codex Build Workflow
 1. Read `context.md`, `arch.md`, `plan.md`, all 3 files in `rules/`, and inspect every file in `sample/` (including both `.png` screenshots).
-2. Scaffold `Vite + React + TypeScript + Tailwind CSS v4` in this repo root (keep `.md` docs, `rules/`, and `sample/` intact). Do **NOT** install `lucide-react`.
+2. Scaffold **Next.js (App Router, TypeScript, Tailwind CSS v4, `src/` directory)** in this repo root (keep `.md` docs, `rules/`, and `sample/` intact). Do **NOT** install `lucide-react`. Load `Source Serif 4` and `Source Sans 3` via `next/font/google`.
 3. Create typed data in `src/data/jimsData.ts` with verification status tags (`verified` / `reported` / `historical` / `conflicting`).
-4. Download royalty-free food photos from the verified links in `context.md`, convert to `.webp` inside `public/images/`, add explicit `width`/`height`, and wire **skeleton loaders** during image load.
-5. Build clean routes: **`/`** (main editorial site), **`/terms`** (Terms of Service), and **`/privacy`** (Privacy Policy).
+4. Download royalty-free food photos from the verified links in `context.md`, convert to `.webp` inside `public/images/`, and build a smooth **`PhotoMarquee`** hero strip (preferred) OR optionally add a compressed, muted, royalty-free Indian restaurant loop video from Pexels (`public/videos/`) with poster + skeleton fallback + `prefers-reduced-motion` static fallback. Always label media as illustrative.
+5. Build clean App Router routes: **`/`** (`src/app/page.tsx`), **`/terms`** (`src/app/terms/page.tsx`), **`/privacy`** (`src/app/privacy/page.tsx`), plus **`src/app/loading.tsx`** and **`SkeletonImage`**.
 6. Run the **30-item Anti-AI audit**, **5 UX Laws checklist**, and **UI Design 10-step checklist** from `rules/` before finishing.
 7. Run `npm run build`, visually verify `375px`, `390px`, `768px`, `1024px`, and `1440px` viewports, tick off `plan.md`, and update `README.md` + Part C of `answer.md`.

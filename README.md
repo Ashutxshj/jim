@@ -40,24 +40,22 @@ This repo currently holds the **research, plan, architecture, answers, agent gui
 2. Prompt:
    > *"Read `agent.md`, `context.md`, `arch.md`, `plan.md`, all 3 files in `rules/`, and inspect all screenshots and notes in `sample/`. Build the responsive Jim's Delhi Club website following every anti-AI-look rule, UX law, UI rule, and honest verification label."*
 
-### Option 2: Scaffold Manually (Recommended Stack from `arch.md`)
+### Option 2: Scaffold Manually (Next.js App Router from `arch.md`)
 ```bash
-# In the repo root (choose current directory when prompted, or scaffold into a temp folder and move src/public/config)
-npm create vite@latest . -- --template react-ts
-npm install
-npm install react-router-dom tailwindcss @tailwindcss/vite
+# Scaffold Next.js App Router (TypeScript + Tailwind CSS v4 + src/) into a temp folder if needed, then move files here so docs/rules/sample stay intact
+npx create-next-app@latest jims-web --ts --tailwind --app --src-dir --eslint --no-import-alias
 npm run dev
 ```
 
 Once scaffolded:
-- **`npm run dev`** — Start local dev server (`http://localhost:5173`)
-- **`npm run build`** — Production build into `dist/`
-- **`npm run preview`** — Preview production build locally
+- **`npm run dev`**: Start local dev server (`http://localhost:3000`)
+- **`npm run build`**: Production build into `.next/`
+- **`npm run start`**: Serve production build locally
 
 ### Deployment
-Push to GitHub and connect to **Vercel** or **Netlify**:
+Push to GitHub and connect to **Vercel** (zero-config Next.js App Router) or **Netlify**:
+- Framework preset: `Next.js`
 - Build command: `npm run build`
-- Output directory: `dist`
 
 *(Update this section with your live URL once deployed.)*
 

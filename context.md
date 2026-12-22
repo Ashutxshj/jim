@@ -136,6 +136,10 @@ Use these direct, verified royalty-free sources when downloading/optimizing loca
   - Garlic Naan: `https://www.pexels.com/search/garlic%20naan/`
   - Mango Lassi: `https://www.pexels.com/search/mango%20lassi/`
 
+### Optional Copyright-Free Video Source (Hero Alternative to Picture Marquee)
+- **Pexels Free Videos (`https://www.pexels.com`):** Search for *Indian curry*, *naan*, *tandoor*, or *Indian restaurant* clips (free commercial use, check individual clip license & credit author).
+- **Recommended default:** Use a **picture marquee** of optimized `.webp` photos first (faster LCP, zero mobile buffering, pauses cleanly for `prefers-reduced-motion`). If using video instead, keep it muted, compressed (`< 4 MB`), looped, paired with a `.webp` poster + skeleton state, and show the static poster when `prefers-reduced-motion` is enabled.
+
 ### Image Selection Checklist for Codex / Builder
 - Pick **warm, natural-light, editorial food photography** (no watermarked stock, no hyper-glossy AI plastic look).
 - Save chosen images locally as optimized `.webp` files in `public/images/` (with alt text + photographer credit in a subtle colophon/footer note) so images never break or get rate-limited at runtime.

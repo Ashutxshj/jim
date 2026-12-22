@@ -17,25 +17,24 @@
 - [x] Document architecture (`arch.md`), agent workflow (`agent.md`), and setup guide (`README.md`).
 
 ## Phase 3: Scaffold & Assets (Next, ~1.5 hrs)
-- [ ] Initialize web app inside this repo (`Vite + React + TypeScript + Tailwind CSS v4 + react-router-dom`). **Do NOT install `lucide-react`.**
-- [ ] Configure Google Fonts (`Source Serif 4` and `Source Sans 3`, zero `Inter`/`Geist`/`Space Grotesk`) and HSB-derived CSS custom properties (`#F6F1E7`, `#ECE5D6`, `#1B4332`, `#102A1F`, `#C85A17`, `#1D1C19`).
-- [ ] Add SPA fallback routing files (`vercel.json` / `public/_redirects`) for `/terms` and `/privacy`.
-- [ ] Download 5 to 8 high-quality royalty-free food photographs from Unsplash/Pexels (links in `context.md`), resize/convert to `.webp`, save in `public/images/`, and track photographer credits for the footer.
+- [ ] Initialize **Next.js (App Router, TypeScript, Tailwind CSS v4, `src/` dir)** inside this repo. **Do NOT install `lucide-react`.**
+- [ ] Configure `next/font/google` (`Source Serif 4` and `Source Sans 3`, zero `Inter`/`Geist`/`Space Grotesk`) and HSB-derived CSS custom properties (`#F6F1E7`, `#ECE5D6`, `#1B4332`, `#102A1F`, `#C85A17`, `#1D1C19`) in `src/app/globals.css`.
+- [ ] Download 5 to 8 high-quality royalty-free food photographs from Unsplash/Pexels (links in `context.md`), resize/convert to `.webp`, save in `public/images/` (and optionally grab a short muted royalty-free Indian food video clip from Pexels for `public/videos/` if not using the picture marquee). Track credits for the footer.
 - [ ] Create typed `src/data/jimsData.ts` encoding verification status (`verified` / `reported` / `historical` / `conflicting`) directly on menu and hours data.
 
 ## Phase 4: Build Responsive UI (Next, ~3 to 4 hrs)
-- [ ] Build `SkeletonImage` component (aspect-ratio locked `#E2D9C6` skeleton loader, zero CLS, respects `prefers-reduced-motion`).
+- [ ] Build `src/app/loading.tsx` and `SkeletonImage` component (aspect-ratio locked `#E2D9C6` skeleton loader, zero CLS, respects `prefers-reduced-motion`).
 - [ ] Build slim honest concept notice strip (`Concept project for Logout Spells. Not the official Jim's Delhi Club website.`).
 - [ ] Build sticky `Navbar` (logo top-left links to `/`, 3 to 4 links, 1 primary CTA, `>= 48px` mobile drawer targets, `Escape` closes drawer).
-- [ ] Build asymmetric `Hero` (single all-out `<h1>`, dark overlay/box/floor fade on photo, 1 primary solid button + 1 quiet link).
-- [ ] Build flat hairline `Ticker` / fact strip (no dot grids, no emojis, no icon spam).
+- [ ] Build `Hero` (single all-out `<h1>`, dark overlay/box/floor fade where text overlays imagery, 1 primary solid button + 1 quiet link, paired with **`PhotoMarquee`** of illustrative food photos or optional compressed muted royalty-free video loop).
+- [ ] Build flat hairline `FactStrip` (no dot grids, no emojis, no icon spam).
 - [ ] Build `About` 50/50 split grounded strictly in verified press (James Ferrie, lockdown meal kits, late-2021 Albert Street).
 - [ ] Build `MenuPreview` as a filterable **hairline editorial ledger** (NOT 3 cards in a row, NOT bento grid) with clear *Past Favourites / Illustrative* banner.
 - [ ] Build `HowItWorks` ("Before You Queue") as a 2x2 hairline ruled grid (no left-border stripes, no checkmark bullets).
 - [ ] Build `TrustStrip` (FSA Pass 14 May 2026 + press ledger + progressive-disclosure `<details>` verification accordion).
 - [ ] Build `VisitUs` (address copy button with inline confirmation + Google Maps link + Instagram link + hours table flagging Friday conflict).
-- [ ] Build **`/terms` (`TermsPage`)** and **`/privacy` (`PrivacyPage`)** complete legal pages.
-- [ ] Build deep green `Footer` (navigation, `/terms`, `/privacy`, concept disclaimer, photo attribution).
+- [ ] Build **`/terms` (`src/app/terms/page.tsx`)** and **`/privacy` (`src/app/privacy/page.tsx`)** complete legal pages.
+- [ ] Build deep green `Footer` (navigation, `/terms`, `/privacy`, concept disclaimer, photo/video attribution).
 
 ## Phase 5: Polish, Rule Audits & Visual QA (Next, ~1.5 hrs)
 - [ ] Audit against all **30 items in `rules/anti-ai-look-rules.md`** (zero em dashes, zero `"It's not X, it's Y"`, zero emojis/icons/glow/glass/shadows/3-card rows/bento, `/terms` + `/privacy` + skeletons present).
