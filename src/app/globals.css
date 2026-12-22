@@ -1041,6 +1041,20 @@ summary:focus-visible {
   border-radius: 2px;
 }
 
+.hours-badge-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hours-badge-link:hover {
+  background: var(--orange);
+  color: #fffaf2;
+}
+
 .hours-row {
   display: grid;
   grid-template-columns: 110px 1fr auto;

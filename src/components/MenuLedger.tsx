@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import {
+  business,
   drinksBoard,
-  menuBoardPostUrl,
   menuItems,
   type MenuCategory,
 } from "@/data/jimsData";
@@ -29,7 +29,7 @@ export function MenuLedger({ showImages = true }: { showImages?: boolean }) {
         <span className="eyebrow">Important Menu Notice</span>
         <p>
           Menus rotate regularly. Prices shown on Menu Board items reflect the posted board on Instagram; tap any price or{" "}
-          <a href={menuBoardPostUrl} target="_blank" rel="noreferrer" className="inline-board-link">
+          <a href={business.instagramUrl} target="_blank" rel="noreferrer" className="inline-board-link">
             Verify live price
           </a>{" "}
           to open the latest post before visiting.
@@ -79,7 +79,7 @@ export function MenuLedger({ showImages = true }: { showImages?: boolean }) {
               <p>{item.description}</p>
               <div className="menu-entry-meta">
                 <a
-                  href={menuBoardPostUrl}
+                  href={business.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="price-link"
@@ -102,7 +102,7 @@ export function MenuLedger({ showImages = true }: { showImages?: boolean }) {
               <h3>Cold Drinks &amp; Iced Lattes</h3>
             </div>
             <a
-              href={menuBoardPostUrl}
+              href={business.instagramUrl}
               target="_blank"
               rel="noreferrer"
               className="price-link"
@@ -115,7 +115,7 @@ export function MenuLedger({ showImages = true }: { showImages?: boolean }) {
             {drinksBoard.map((drink) => (
               <a
                 key={drink.id}
-                href={menuBoardPostUrl}
+                href={business.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="drink-row"

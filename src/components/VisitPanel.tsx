@@ -73,7 +73,14 @@ export function VisitPanel({ showMapToggle = false }: { showMapToggle?: boolean 
         <div className="visit-hours-col">
           <div className="hours-head">
             <span className="eyebrow">Reported Opening Times</span>
-            <span className="hours-badge">Confirm live</span>
+            <a
+              href={business.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hours-badge hours-badge-link"
+            >
+              Confirm live
+            </a>
           </div>
           <div className="hours-table">
             {hours.map((row) => (
