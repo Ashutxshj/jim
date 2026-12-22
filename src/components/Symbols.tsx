@@ -55,15 +55,18 @@ export function CutlerySymbol({ size = 18, className = "" }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <path d="M6 3v7a2.5 2.5 0 0 0 5 0V3" />
-      <path d="M8.5 3v18" />
-      <path d="M17.5 3c-1.8 0-3 1.7-3 4.2V13h3v8" />
+      {/* Complete symmetrical fork */}
+      <path d="M5 3v6a3 3 0 0 0 6 0V3" />
+      <path d="M8 3v18" />
+      {/* Complete closed knife silhouette */}
+      <path d="M16 3v18" />
+      <path d="M16 3c2.4 0 3.5 2.4 3.5 6.2V13H16" />
     </svg>
   );
 }

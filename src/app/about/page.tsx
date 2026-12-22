@@ -52,9 +52,8 @@ export default function AboutPage() {
 
           <SkeletonImage
             src="/images/deli-interior.jpg"
-            alt="Illustrative Scottish street-food deli counter with green window frame, terracotta walls, slate-blue panelling, and four wooden stools"
+            alt="Street-food deli counter with green window frame, terracotta walls, slate-blue panelling, and four wooden stools"
             aspectClass="aspect-[4/3]"
-            caption="Illustrative AI-generated concept visual inspired by press descriptions. Not a photograph of Jim's Delhi Club."
           />
         </div>
       </section>

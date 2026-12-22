@@ -56,8 +56,18 @@ export const heroMarqueeImages = [
     label: "Keema Kati Roll",
   },
   {
+    src: "/images/tikka-toast.jpg",
+    alt: "Toasted sourdough chicken tikka sandwich with melted cheddar and green chutney",
+    label: "Chicken Tikka Toast",
+  },
+  {
+    src: "/images/munro-special.jpg",
+    alt: "Tandoori lamb chops and potato pakoras over saffron pulao with masala gravy",
+    label: "The Munro Special",
+  },
+  {
     src: "/images/veggie-curry.jpg",
-    alt: "Illustrative seasonal vegetable curry served with blistered naan and basmati rice",
+    alt: "Seasonal vegetable curry served with blistered naan and basmati rice",
     label: "Seasonal Vegetable Curry",
   },
   {
@@ -102,8 +112,8 @@ export const menuItems: MenuItem[] = [
     description:
       "Indian-spiced tikka meets a toasted deli sandwich format, noted among earlier rotating board favourites.",
     priceNote: "Verify live price",
-    image: "/images/hero-spread.jpg",
-    imageAlt: "Illustrative Indian street-food deli spread with toasted flatbreads and chutneys",
+    image: "/images/tikka-toast.jpg",
+    imageAlt: "Toasted sourdough chicken tikka deli sandwich with melted cheddar and green chutney",
     status: "historical",
   },
   {
@@ -113,8 +123,8 @@ export const menuItems: MenuItem[] = [
     description:
       "A signature fusion special reported in local food writing, reflecting Jim's Scottish-Indian playful naming.",
     priceNote: "Around £9.00 (past report)",
-    image: "/images/hero-spread.jpg",
-    imageAlt: "Illustrative hearty Indian street-food counter spread",
+    image: "/images/munro-special.jpg",
+    imageAlt: "Tandoori lamb chops and potato pakoras over saffron rice with masala gravy",
     status: "historical",
   },
   {

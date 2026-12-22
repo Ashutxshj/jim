@@ -67,11 +67,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
 
-      {/* Slim honest concept notice bar */}
-      <div className="concept-strip">
-        Concept project for Logout Spells · Not the official Jim&apos;s Delhi Club website
-      </div>
-
       {/* Sticky Storefront-Green Navbar (Burma Burma-inspired rhythm, original JDC identity) */}
       <header className="site-header">
         <div className="header-inner">
@@ -321,7 +316,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="footer-bottom">
           <div className="footer-bottom-meta">
             <span>
-              Unofficial concept study for Logout Spells. Food photography &amp; counter visual are AI-generated illustrative imagery, not photos of Jim&apos;s Delhi Club.
+              © {new Date().getFullYear()} Jim&apos;s Delhi Club · {business.addressLine1}, {business.addressLine2}
             </span>
           </div>
           <div className="footer-legal-links">

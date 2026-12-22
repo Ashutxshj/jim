@@ -11,12 +11,12 @@ import { ExternalSymbol, InstagramSymbol, ShieldSymbol } from "@/components/Symb
 export default function HomePage() {
   return (
     <>
-      {/* 1. HOME / HERO: Full-bleed food photography, dark scrim, custom crest, clear CTAs */}
+      {/* 1. HOME / HERO: Grand restaurant entrance backdrop, dark scrim, custom crest, clear CTAs */}
       <section id="home" className="hero-banner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/hero-spread.jpg"
-          alt="Illustrative spread of Indian street-food naanwiches, kati rolls, chutneys, and mango lassi"
+          src="/images/hero-restaurant.jpg"
+          alt="Warmly lit restaurant interior with forest-green archways, terracotta walls, and glowing brass pendant lamps"
           className="hero-bg-photo"
           loading="eager"
         />
@@ -44,9 +44,6 @@ export default function HomePage() {
             Walk-ins only · About four counter seats · No delivery apps
           </p>
         </div>
-        <span className="hero-photo-credit">
-          Illustrative AI-generated food photography, not photos of the shop
-        </span>
       </section>
 
       <TileDivider variant="green" />
@@ -54,9 +51,9 @@ export default function HomePage() {
       {/* Smooth Picture Marquee Reel */}
       <section className="marquee-band" aria-label="Dish and deli photo reel">
         <div className="marquee-band-head">
-          <span className="eyebrow">Illustrative Street-Food Reel</span>
+          <span className="eyebrow">Street-Food Reel</span>
           <p>
-            Hover to pause · Visit{" "}
+            Visit{" "}
             <a href={business.instagramUrl} target="_blank" rel="noreferrer">
               {business.instagramHandle}
             </a>{" "}
@@ -119,9 +116,8 @@ export default function HomePage() {
           <div>
             <SkeletonImage
               src="/images/deli-interior.jpg"
-              alt="Illustrative Scottish street-food deli interior with green window frame, terracotta walls, blue panelling, and four wooden counter stools"
+              alt="Street-food deli interior with green window frame, terracotta walls, blue panelling, and four wooden counter stools"
               aspectClass="aspect-[4/3]"
-              caption="Illustrative AI-generated concept visual inspired by press descriptions of the green frontage, orange-and-blue walls, and four-stool counter. Not a photo of the actual shop."
             />
           </div>
         </div>
@@ -131,26 +127,38 @@ export default function HomePage() {
       <section className="band band-green-solid">
         <div className="band-inner showcase-grid">
           <div className="mosaic-2x2">
-            <SkeletonImage
-              src="/images/naanwich.jpg"
-              alt="Illustrative butter chicken naanwich"
-              aspectClass="aspect-[4/3]"
-            />
-            <SkeletonImage
-              src="/images/kati-roll.jpg"
-              alt="Illustrative keema kati roll"
-              aspectClass="aspect-[4/3]"
-            />
-            <SkeletonImage
-              src="/images/veggie-curry.jpg"
-              alt="Illustrative seasonal vegetable curry"
-              aspectClass="aspect-[4/3]"
-            />
-            <SkeletonImage
-              src="/images/mango-lassi.jpg"
-              alt="Illustrative mango lassi"
-              aspectClass="aspect-[4/3]"
-            />
+            <Link href="/menu" className="mosaic-tile" aria-label="View Butter Chicken Naanwich in menu">
+              <SkeletonImage
+                src="/images/naanwich.jpg"
+                alt="Butter chicken naanwich"
+                aspectClass="aspect-[4/3]"
+              />
+              <span className="mosaic-tile-label">Butter Chicken Naanwich</span>
+            </Link>
+            <Link href="/menu" className="mosaic-tile" aria-label="View Keema Kati Roll in menu">
+              <SkeletonImage
+                src="/images/kati-roll.jpg"
+                alt="Keema kati roll"
+                aspectClass="aspect-[4/3]"
+              />
+              <span className="mosaic-tile-label">Keema Kati Roll</span>
+            </Link>
+            <Link href="/menu" className="mosaic-tile" aria-label="View Vegetable Curry in menu">
+              <SkeletonImage
+                src="/images/veggie-curry.jpg"
+                alt="Seasonal vegetable curry"
+                aspectClass="aspect-[4/3]"
+              />
+              <span className="mosaic-tile-label">Vegetable Curry</span>
+            </Link>
+            <Link href="/menu" className="mosaic-tile" aria-label="View Mango Lassi in menu">
+              <SkeletonImage
+                src="/images/mango-lassi.jpg"
+                alt="Mango lassi"
+                aspectClass="aspect-[4/3]"
+              />
+              <span className="mosaic-tile-label">Mango Lassi</span>
+            </Link>
           </div>
 
           <div className="mosaic-copy">
@@ -162,9 +170,6 @@ export default function HomePage() {
             <Link href="/menu" className="btn-action btn-orange">
               Open Full Menu Clues
             </Link>
-            <p className="mosaic-note">
-              Illustrative photography only. Menus rotate regularly; always verify current dishes on {business.instagramHandle}.
-            </p>
           </div>
         </div>
       </section>

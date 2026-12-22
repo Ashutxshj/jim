@@ -68,7 +68,7 @@ export function MenuLedger({ showImages = true }: { showImages?: boolean }) {
       </div>
 
       <p className="menu-footnote">
-        All dish photography is illustrative AI-generated imagery created for this concept site. Ask the counter team directly about ingredients, spice levels and allergens.
+        Ask the counter team directly about ingredients, spice levels and allergens.
       </p>
     </div>
   );
