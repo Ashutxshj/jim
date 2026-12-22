@@ -70,7 +70,7 @@ export const heroMarqueeImages = [
   {
     src: "/images/pakora-butty.jpg",
     alt: "Smashed vegetable pakora butty on toasted brioche bun with garlic yoghurt and onion chutney",
-    label: "Smashed Pakora Butty (v) · £7.50",
+    label: "Smashed Pakora Butty · £7.50",
   },
   {
     src: "/images/gulab-jamun.jpg",
@@ -146,7 +146,7 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: "pakora-butty",
-    name: "Smashed pakora butty (v)",
+    name: "Smashed pakora butty",
     category: "handhelds",
     description:
       "Toasted brioche bun, veg pakora, garlic yoghurt, onion chutney, lemon and coriander.",

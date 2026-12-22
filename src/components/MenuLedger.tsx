@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import {
   business,
-  drinksBoard,
   menuItems,
   type MenuCategory,
 } from "@/data/jimsData";
@@ -21,7 +20,6 @@ export function MenuLedger({ showImages = true }: { showImages?: boolean }) {
   const [active, setActive] = useState<(typeof filters)[number]["value"]>("all");
   const shown =
     active === "all" ? menuItems : menuItems.filter((item) => item.category === active);
-  const showDrinksBoard = active === "all" || active === "sweets-drinks";
 
   return (
     <div className="menu-module">
@@ -93,40 +91,6 @@ export function MenuLedger({ showImages = true }: { showImages?: boolean }) {
           </article>
         ))}
       </div>
-
-      {showDrinksBoard && (
-        <div className="drinks-board">
-          <div className="drinks-board-head">
-            <div>
-              <span className="eyebrow">Drinks from the Board</span>
-              <h3>Cold Drinks &amp; Iced Lattes</h3>
-            </div>
-            <a
-              href={business.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="price-link"
-            >
-              <span>Verify live prices</span>
-              <ExternalSymbol size={13} />
-            </a>
-          </div>
-          <div className="drinks-board-list">
-            {drinksBoard.map((drink) => (
-              <a
-                key={drink.id}
-                href={business.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="drink-row"
-              >
-                <span className="drink-name">{drink.name}</span>
-                <span className="drink-price">{drink.price}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
 
       <p className="menu-footnote">
         Ask the counter team directly about ingredients, spice levels and allergens.
