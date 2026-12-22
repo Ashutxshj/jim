@@ -12,10 +12,11 @@ A research-first repository and architecture blueprint for building a responsive
 | --- | --- |
 | [`plan.md`](./plan.md) | Complete phased roadmap (research → UI/UX inspiration → build → QA → deploy → submit) |
 | [`agent.md`](./agent.md) | Instructions & ground rules for **Codex / AI coding agents** (points to `/sample` for UI/UX reference) |
-| [`arch.md`](./arch.md) | Technical architecture, recommended stack, design tokens, folder layout & data schema |
+| [`arch.md`](./arch.md) | Technical architecture, recommended stack, HSB tokens, `/terms` & `/privacy` routes, skeletons & data schema |
 | [`answer.md`](./answer.md) | Answers to every prompt in the Logout Spells brief (the 3 "Before You Start Building" questions, verification matrix & build note draft) |
 | [`context.md`](./context.md) | Full research dossier on Jim's Delhi Club (verified facts, press clues, conflicting hours, FSA inspection `14 May 2026`, copyright-free image links) |
-| [`sample/`](./sample/) | UI/UX inspiration reference screenshots & design audit of [`burmaburma.in`](https://burmaburma.in/) (**for design inspiration only — not to copy**) |
+| [`rules/`](./rules/) | Enforceable design & craft rules: [`anti-ai-look-rules.md`](./rules/anti-ai-look-rules.md), [`ux-design-rules.md`](./rules/ux-design-rules.md), [`ui-design-rules.md`](./rules/ui-design-rules.md) |
+| [`sample/`](./sample/) | UI/UX inspiration reference screenshots & design audit of [`burmaburma.in`](https://burmaburma.in/) (**for design inspiration only, never to copy**) |
 | `assets/` | Staging folder for royalty-free images / favicon assets during the build |
 
 ---
@@ -37,14 +38,14 @@ This repo currently holds the **research, plan, architecture, answers, agent gui
 ### Option 1: Build with Codex / AI Agent
 1. Open this folder (`jims-delhi-club`) in Codex / Cursor / Antigravity.
 2. Prompt:
-   > *"Read `agent.md`, `context.md`, `arch.md`, `plan.md`, and inspect all screenshots and notes in `sample/`. Build the responsive Jim's Delhi Club website following the ground rules, design tokens, and honest verification labels."*
+   > *"Read `agent.md`, `context.md`, `arch.md`, `plan.md`, all 3 files in `rules/`, and inspect all screenshots and notes in `sample/`. Build the responsive Jim's Delhi Club website following every anti-AI-look rule, UX law, UI rule, and honest verification label."*
 
 ### Option 2: Scaffold Manually (Recommended Stack from `arch.md`)
 ```bash
 # In the repo root (choose current directory when prompted, or scaffold into a temp folder and move src/public/config)
 npm create vite@latest . -- --template react-ts
 npm install
-npm install lucide-react tailwindcss @tailwindcss/vite
+npm install react-router-dom tailwindcss @tailwindcss/vite
 npm run dev
 ```
 

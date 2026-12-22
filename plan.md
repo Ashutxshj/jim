@@ -16,29 +16,33 @@
 - [x] Store reference screenshots and structured UI/UX analysis inside [`sample/`](./sample/) strictly as **design inspiration** (original design required — no copying Burma Burma's brand, code, copy, or assets).
 - [x] Document architecture (`arch.md`), agent workflow (`agent.md`), and setup guide (`README.md`).
 
-## Phase 3: Scaffold & Assets (Next — ~1.5 hrs)
-- [ ] Initialize web app inside this repo (`Vite + React + TypeScript + Tailwind CSS v4` — see `arch.md`).
-- [ ] Configure Google Fonts (`Fraunces`, `Plus Jakarta Sans`, `DM Mono`) and CSS custom property tokens (`#F6F1E7`, `#1B4332`, `#D96B27`, `#1F5F8B`, `#1D1B18`).
-- [ ] Download 5–8 high-quality royalty-free food photographs from Unsplash/Pexels (links in `context.md`), resize/convert to `.webp`, save in `public/images/`, and track photographer credits for the footer.
-- [ ] Create typed `src/data/jimsData.ts` encoding verification status (`verified` / `reported` / `historical` / `conflicting`) directly on menu & hours data.
+## Phase 3: Scaffold & Assets (Next, ~1.5 hrs)
+- [ ] Initialize web app inside this repo (`Vite + React + TypeScript + Tailwind CSS v4 + react-router-dom`). **Do NOT install `lucide-react`.**
+- [ ] Configure Google Fonts (`Source Serif 4` and `Source Sans 3`, zero `Inter`/`Geist`/`Space Grotesk`) and HSB-derived CSS custom properties (`#F6F1E7`, `#ECE5D6`, `#1B4332`, `#102A1F`, `#C85A17`, `#1D1C19`).
+- [ ] Add SPA fallback routing files (`vercel.json` / `public/_redirects`) for `/terms` and `/privacy`.
+- [ ] Download 5 to 8 high-quality royalty-free food photographs from Unsplash/Pexels (links in `context.md`), resize/convert to `.webp`, save in `public/images/`, and track photographer credits for the footer.
+- [ ] Create typed `src/data/jimsData.ts` encoding verification status (`verified` / `reported` / `historical` / `conflicting`) directly on menu and hours data.
 
-## Phase 4: Build Responsive UI (Next — ~3–4 hrs)
-- [ ] Build slim honest concept banner (`Concept exercise — not the official website`).
-- [ ] Build sticky `Navbar` with mobile slide-over drawer.
-- [ ] Build `Hero` — expressive serif typography, real Dundee/Delhi micro-deli positioning, warm photography (with subtle illustrative label), dual CTAs.
-- [ ] Build editorial `Ticker` strip (`Walk-In Only · ~4 Counter Seats · No Delivery Apps · FSA Pass`).
-- [ ] Build `About` section grounded strictly in verified press (James Ferrie, lockdown → 2021, Albert Street).
-- [ ] Build `MenuPreview` with category filters (`All`, `Handhelds`, `Curries & Specials`, `Sides & Drinks`) and clear *Past Favourites / Illustrative* banner.
-- [ ] Build `HowItWorks` ("Before You Queue") 4-card section highlighting walk-ins, tiny counter, no delivery apps, sells out fast.
-- [ ] Build `TrustStrip` (FSA Pass 14 May 2026 + press mentions + hedged Google rating note).
-- [ ] Build `VisitUs` (address copy button + Google Maps link + Instagram CTA + hours table flagging Friday conflict).
-- [ ] Build deep green `Footer` (navigation, links, concept disclaimer, image attribution).
+## Phase 4: Build Responsive UI (Next, ~3 to 4 hrs)
+- [ ] Build `SkeletonImage` component (aspect-ratio locked `#E2D9C6` skeleton loader, zero CLS, respects `prefers-reduced-motion`).
+- [ ] Build slim honest concept notice strip (`Concept project for Logout Spells. Not the official Jim's Delhi Club website.`).
+- [ ] Build sticky `Navbar` (logo top-left links to `/`, 3 to 4 links, 1 primary CTA, `>= 48px` mobile drawer targets, `Escape` closes drawer).
+- [ ] Build asymmetric `Hero` (single all-out `<h1>`, dark overlay/box/floor fade on photo, 1 primary solid button + 1 quiet link).
+- [ ] Build flat hairline `Ticker` / fact strip (no dot grids, no emojis, no icon spam).
+- [ ] Build `About` 50/50 split grounded strictly in verified press (James Ferrie, lockdown meal kits, late-2021 Albert Street).
+- [ ] Build `MenuPreview` as a filterable **hairline editorial ledger** (NOT 3 cards in a row, NOT bento grid) with clear *Past Favourites / Illustrative* banner.
+- [ ] Build `HowItWorks` ("Before You Queue") as a 2x2 hairline ruled grid (no left-border stripes, no checkmark bullets).
+- [ ] Build `TrustStrip` (FSA Pass 14 May 2026 + press ledger + progressive-disclosure `<details>` verification accordion).
+- [ ] Build `VisitUs` (address copy button with inline confirmation + Google Maps link + Instagram link + hours table flagging Friday conflict).
+- [ ] Build **`/terms` (`TermsPage`)** and **`/privacy` (`PrivacyPage`)** complete legal pages.
+- [ ] Build deep green `Footer` (navigation, `/terms`, `/privacy`, concept disclaimer, photo attribution).
 
-## Phase 5: Polish, Accessibility & Visual QA (Next — ~1.5 hrs)
-- [ ] Check responsive layouts at `375px`, `390px`, `768px`, `1024px`, and `1440px` — fix wrapping, overflow, touch targets, and image cropping.
-- [ ] Verify contrast ratios (WCAG AA >= 4.5:1), focus states, keyboard nav, `alt` text, and `prefers-reduced-motion`.
+## Phase 5: Polish, Rule Audits & Visual QA (Next, ~1.5 hrs)
+- [ ] Audit against all **30 items in `rules/anti-ai-look-rules.md`** (zero em dashes, zero `"It's not X, it's Y"`, zero emojis/icons/glow/glass/shadows/3-card rows/bento, `/terms` + `/privacy` + skeletons present).
+- [ ] Audit against **`rules/ux-design-rules.md`** (Fitts `>=48px` mobile targets + `>=8px` gap, Hick 1 primary CTA, Progressive Disclosure, Jakob conventions, Miller `<=5` items per group).
+- [ ] Audit against **`rules/ui-design-rules.md`** ¶13 (grayscale pass, doubled whitespace, paired hierarchy, HSB single hue, text-on-image safety, zero-reflow hover/selected states).
+- [ ] Check responsive layouts at `375px`, `390px`, `768px`, `1024px`, and `1440px` with zero horizontal overflow.
 - [ ] Run `npm run build` and inspect for zero TypeScript/console errors.
-- [ ] Confirm zero invented facts, zero broken links, zero unattributed photos, zero fake booking/order buttons.
 
 ## Phase 6: Deploy & Submit (Final — ~1 hr)
 - [ ] Push repository to GitHub (public repo) with updated `README.md` run instructions.

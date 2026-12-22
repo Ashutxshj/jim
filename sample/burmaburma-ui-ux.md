@@ -56,17 +56,21 @@
 
 ## 4. What to Borrow (Adapt) vs. What to Avoid for Jim's Delhi Club
 
-### Borrow & Reinterpret (Original Implementation!)
-- **Tactile visual framing:** A thin, original **geometric/tile border strip** separating hero from body (swap Burma Burma's lotus motif for a crisp Delhi-meets-Dundee geometric pattern using **storefront green `#1B4332` + orange `#D96B27` + subtle blue `#1F5F8B`**).
-- **Editorial section rhythm:** Alternate full-bleed atmospheric band → airy cream canvas (`#F6F1E7`) → warm tinted marquee/notice band → crisp trust/press row → deep storefront green footer (`#102A1F`).
-- **Low-friction sticky header:** Simple wordmark left, 4 clean anchor links center, 1 high-contrast pill CTA right (`@jims_delhi_club` or `Visit Us`).
-- **Clean mobile drawer hierarchy:** Bold parent links in white, quieter metadata/secondary links in soft muted tint, single pinned action pill at bottom.
-- **Two-tone micro-accents & hairlines:** `1px` architectural rules and subtle tinted surfaces (`#EFE7D8`) instead of heavy generic drop shadows.
-- **Warm editorial serif + clean sans:** We'll use **`Fraunces` + `Plus Jakarta Sans`** (distinct from Burma Burma's `Anek`) so the typographic personality feels fresh and cheeky like Jim's Stobswell deli.
+> **Rule Precedence:** Whenever a pattern observed on `burmaburma.in` conflicts with [`../rules/`](../rules/) (`anti-ai-look-rules.md`, `ux-design-rules.md`, `ui-design-rules.md`), **`/rules/` ALWAYS wins.**
 
-### Explicitly Avoid (Lessons From Real UX Gaps Found on Burma Burma)
-- **NO intrusive popup on load:** Burma Burma's floating newsletter popup covers ~50% of the mobile viewport on arrival — never do that!
-- **DO include a real, scannable menu preview:** Burma Burma's `/our-food` page had only story copy with zero dishes or prices. For Jim's Delhi Club, give visitors an actual filterable **Rotating Board / Past Favourites** menu preview (clearly labelled illustrative where unverified).
-- **NO broken/clipped live Instagram iframes on mobile:** Link cleanly to `@jims_delhi_club` with reliable responsive cards or verified local imagery instead of fragile third-party embeds that clip at `390px`.
-- **NO fake booking modal:** Jim's is walk-in only (~4 seats, no bookings) — replace "Book Table" with **"Visit Us / Plan Your Visit"** and **"Check Live Updates on IG"**.
-- **Keep page weight fast:** Optimize local `.webp` assets — avoid heavy autoplay video backgrounds that delay page load >10s.
+### Borrow & Reinterpret (Original Implementation!)
+- **Tactile visual framing:** A thin, original **geometric/tile border strip** separating hero from body (using **storefront green `#1B4332` + restrained burnt orange `#C85A17`**, keeping palette minimal and flat).
+- **Editorial section rhythm:** Alternate atmospheric hero band, airy warm paper canvas (`#F6F1E7`), quiet tinted divider strip, ruled press ledger, and deep storefront green footer (`#102A1F`).
+- **Low-friction sticky header:** Simple wordmark top-left linking to `/`, 3 to 4 clean anchor links center, 1 high-contrast action button right (`>= 44px`).
+- **Clean mobile drawer hierarchy:** Bold parent links in white (`>= 48px` tap targets), quieter secondary links below, single pinned action at bottom, `Escape` closes drawer.
+- **Hairlines & flat tonal elevation:** `1px` architectural rules and subtle tinted surfaces (`#ECE5D6`), sharp/tight `0px to 4px` radii, zero heavy shadows.
+- **Warm editorial serif + humanist sans:** **`Source Serif 4` + `Source Sans 3`** (distinct from Burma Burma's `Anek` and avoiding banned `Inter` / `Geist` / `Space Grotesk`).
+
+### Explicitly Avoid (Burma Burma Gaps + Anti-AI Rules)
+- **NO 3 poster cards in a row** (violates `rules/anti-ai-look-rules.md` Rule #19; use an asymmetric split or ruled hairline ledger instead).
+- **NO multi-hue rainbow spreads or soft `20px` rounding on every card** (Rules #3 and #10).
+- **NO intrusive popup on load:** Burma Burma's floating newsletter popup covers ~50% of the mobile viewport on arrival.
+- **DO include a real, scannable menu preview:** Burma Burma's `/our-food` page had only story copy with zero dishes or prices.
+- **NO broken/clipped live Instagram iframes on mobile:** Link cleanly to `@jims_delhi_club` with reliable responsive layouts instead.
+- **NO fake booking modal:** Jim's is walk-in only (~4 seats, no bookings).
+- **NO heavy autoplay video hero:** Optimize local `.webp` assets with aspect-locked skeleton loaders (`rules/anti-ai-look-rules.md` Rule #30).

@@ -1,4 +1,4 @@
-# AGENT.md — Instructions for Codex & AI Coding Agents
+# AGENT.md: Instructions for Codex and AI Coding Agents
 
 Read this file first before writing or changing any code in this repository.
 
@@ -6,48 +6,64 @@ Read this file first before writing or changing any code in this repository.
 We are building a **responsive, original concept website** for **Jim's Delhi Club** (`72 Albert Street, Dundee, DD4 6QH, Scotland`, Instagram `@jims_delhi_club`) as part of the **Logout Spells Tech Intern Assignment**.
 
 ## Required Reading (Read Before Coding)
-1. **[`context.md`](./context.md)** — Full researched dossier on Jim's Delhi Club (verified facts, press clues, conflicting hours, menu clues, FSA hygiene inspection `14 May 2026`, and verified royalty-free image search links).
-2. **[`answer.md`](./answer.md)** — Assignment answers to the 3 "Before You Start Building" prompts + verified vs unverified matrix + short build note draft.
-3. **[`arch.md`](./arch.md)** — Technical architecture, recommended stack (`Vite + React + TypeScript + Tailwind CSS v4`), exact folder structure, design tokens, and data schema.
-4. **[`plan.md`](./plan.md)** — End-to-end checklist from scaffold → build → QA → deploy → submit.
-5. **[`sample/`](./sample/) — MANDATORY UI/UX REFERENCE FOR BUILDING THE FRONTEND:**
-   - **[`sample/burmaburma-ui-ux.md`](./sample/burmaburma-ui-ux.md)** — Full UI/UX audit of `https://burmaburma.in/` (color tokens, typography hierarchy, section rhythm, navbar, cards, mobile drawer, plus real UX weaknesses to avoid).
-   - **[`sample/burmaburma-desktop-hero.png`](./sample/burmaburma-desktop-hero.png)** — Desktop hero, sticky header, emblem, display headline, and patterned divider strip reference.
-   - **[`sample/burmaburma-notice-board.png`](./sample/burmaburma-notice-board.png)** — Tinted editorial marquee / Notice Board highlight band & poster card reference.
+1. **[`context.md`](./context.md)**: Full researched dossier on Jim's Delhi Club (verified facts, press clues, conflicting hours, menu clues, FSA hygiene inspection `14 May 2026`, and verified royalty-free image search links).
+2. **[`answer.md`](./answer.md)**: Assignment answers to the 3 "Before You Start Building" prompts, verified vs unverified matrix, and short build note draft.
+3. **[`arch.md`](./arch.md)**: Technical architecture, recommended stack (`Vite + React + TypeScript + Tailwind CSS v4`), exact folder structure, HSB-derived design tokens, routes (`/`, `/terms`, `/privacy`), skeleton loaders, and data schema.
+4. **[`plan.md`](./plan.md)**: End-to-end checklist from scaffold through build, QA, deploy, and submit.
+5. **[`rules/`](./rules/) (BINDING DESIGN AND ANTI-AI-LOOK CONSTRAINTS):**
+   - **[`rules/anti-ai-look-rules.md`](./rules/anti-ai-look-rules.md)**: 30-item checklist of banned AI template tells. **Zero exceptions.**
+   - **[`rules/ux-design-rules.md`](./rules/ux-design-rules.md)**: Laws of UX constraints (Fitts's Law, Hick's Law, Progressive Disclosure, Jakob's Law, Miller's Law).
+   - **[`rules/ui-design-rules.md`](./rules/ui-design-rules.md)**: Erik D. Kennedy's 14-point UI craft pass (grayscale first, double whitespace, HSB single hue, text-on-image safety, paired up-pop/down-pop hierarchy, zero-reflow states).
+6. **[`sample/`](./sample/) (MANDATORY UI/UX INSPIRATION REFERENCE):**
+   - **[`sample/burmaburma-ui-ux.md`](./sample/burmaburma-ui-ux.md)**: Audit of `https://burmaburma.in/` (color tokens, typography hierarchy, section rhythm, navbar, mobile drawer, plus real UX weaknesses to avoid).
+   - **[`sample/burmaburma-desktop-hero.png`](./sample/burmaburma-desktop-hero.png)**: Desktop hero, sticky header, emblem, display headline, and patterned divider strip reference.
+   - **[`sample/burmaburma-notice-board.png`](./sample/burmaburma-notice-board.png)**: Tinted editorial marquee / Notice Board highlight band reference.
 
-> **How Codex must use `/sample`:**
-> Inspect **both the screenshots and `sample/burmaburma-ui-ux.md`** before designing components so the website inherits Burma Burma's **editorial warmth, clear visual framing, section pacing, distinctive divider bands, crisp sticky navbar, and refined mobile drawer hierarchy**.
-> **CRITICAL:** Do **NOT** clone Burma Burma's brand, copy, mascot, motifs verbatim, images, or code. Reinterpret those UX patterns **originally** for Jim's Delhi Club using Jim's real Dundee storefront palette (`#1B4332` storefront green, `#D96B27` interior orange, `#1F5F8B` subtle blue accent, `#F6F1E7` warm cream ground) and `Fraunces` + `Plus Jakarta Sans` typography.
+> **How Codex must use `/sample` alongside `/rules`:**
+> Inspect **both the screenshots and `sample/burmaburma-ui-ux.md`** for layout warmth, clear visual framing, section pacing, divider bands, sticky header clarity, and mobile drawer hierarchy.
+> **Whenever `/sample` conflicts with `/rules`, `/rules` ALWAYS wins.** Specifically:
+> - **Do NOT copy Burma Burma's 3-poster-cards-in-a-row layout** (violates Anti-AI Rule #19). Use an asymmetric layout, 2-column split, or hairline ledger list instead.
+> - **Do NOT copy Burma Burma's brand, copy, mascot, motifs verbatim, images, or code.**
+> - **Do NOT copy Burma Burma's heavy drop shadows, `20px` soft rounding on every card, multi-hue rainbow accents, or intrusive mobile popup.**
 
 ---
 
-## Non-Negotiable Ground Rules (Honor Always)
-1. **Concept disclosure:** Clearly label the site as a *concept exercise for Logout Spells — not the official website of Jim's Delhi Club*. Do not imply affiliation or contact the restaurant.
-2. **Never invent facts:**
-   - Do **NOT** invent a phone number, email address, Facebook page, Deliveroo/Just Eat/Uber Eats link, or reservation booking form (Jim's has none publicly and intentionally runs walk-in only).
-   - Do **NOT** invent customer testimonials, awards, or owner quotes.
-   - Do **NOT** state historical press menu clues as guaranteed live dishes — badge them clearly as *"Past favourites / illustrative rotating board — check @jims_delhi_club for this month's live menu"*.
-   - Flag the **opening hours conflict** clearly (Staycation lists Fri `12:00–18:00`; Wanderlog cites Fri closing ~`17:00`; older press cites Thu–Sat) and prompt visitors to confirm live on Instagram.
-3. **Honest imagery:**
-   - Use **royalty-free images** from Unsplash/Pexels (starting from links in `context.md`) or properly licensed local assets stored in `public/images/` as optimized `.webp`.
-   - Include a clear micro-caption/footer credit noting imagery is **illustrative photography**, never actual photos of Jim's shop.
-4. **Fix the UX pitfalls observed in `/sample`:**
-   - No popup/modal blocking content on initial mobile load.
-   - Include a genuinely useful, filterable **Menu Preview** (not story-only copy).
-   - No fragile Instagram iframe embeds that clip at `390px` — use clean styled cards + direct `@jims_delhi_club` links.
-   - Fast load: no heavy autoplay video hero.
-5. **Originality & Code Quality:**
-   - TypeScript strict mode clean (`npm run build` passes with zero errors).
-   - Every section verified responsive at `375px`, `390px`, `768px`, `1024px`, and `1440px` with zero horizontal overflow.
-   - Respect `prefers-reduced-motion`, WCAG AA contrast (`>= 4.5:1`), visible focus states, semantic landmarks, and proper image `alt` text.
+## Non-Negotiable Ground Rules (Business Honesty + Anti-AI Look)
+
+### A. Business Honesty (Logout Spells Assignment)
+1. Clearly disclose the site is a **concept exercise for Logout Spells and not the official website of Jim's Delhi Club**. Do not contact the restaurant or imply affiliation.
+2. Never invent facts: no fake phone number, email, Facebook page, Deliveroo/Just Eat/Uber Eats link, reservation form, testimonials, awards, or owner quotes.
+3. Label historical menu clues clearly as *"Past favourites / illustrative rotating board (check @jims_delhi_club for this month's live menu)"*.
+4. Flag the opening hours conflict openly (Staycation lists Friday `12:00 to 18:00`; Wanderlog cites Friday closing around `17:00`; older press cites Thursday to Saturday).
+5. Use **royalty-free Unsplash/Pexels photos** stored locally in `public/images/` as `.webp`, with a clear caption noting they are **illustrative photography**, never actual shop photos.
+
+### B. Strict Anti-AI-Look Rules (Quick Gate from `rules/anti-ai-look-rules.md`)
+- **NO** harsh gradients, **NO** pure `#FFFFFF` page background (use warm `#F6F1E7`), **NO** rainbow coloring, **NO** purple/black, **NO** neon, **NO** basic pastels, **NO** radial glowing orbs, **NO** glassmorphism / `backdrop-blur`, **NO** dot-grid backgrounds.
+- **NO** heavy/soft drop shadows on cards (keep cards flat with crisp `1px` hairline borders), **NO** uniform `12 to 24px` rounded corners everywhere (use sharp `0px` or tight `2px to 4px` deliberate radii), **NO** colored `border-left` accent stripes.
+- **NO** `lucide-react` or generic icon packs, **NO** sparkle SVGs, **NO** emojis anywhere in UI copy/headings/lists, **NO** checkmark bullets, **NO** animated bouncing/sliding arrows, **NO** lift/scale/glow hover animations (minimal color/underline only, zero layout reflow!).
+- **NO** 3 feature cards in a row, **NO** bento grids, **NO** 3 pricing tiers, **NO** terminal/code window mockups.
+- **NO** em dashes (`—`) anywhere in website copy! Restructure sentences with periods, commas, colons, or parentheses instead.
+- **NO** `"It's not X, it's Y"`, `"X. Reimagined."`, or `"X, but Y"` copywriting formulas.
+- **NO** `Inter`, `Geist`, or `Space Grotesk` fonts! Use **`Source Serif 4` + `Source Sans 3`** (or **`Fraunces` + `Figtree`**) with `-0.01em` to `-0.02em` tracking on large bold headings.
+- **MUST include:** real **Terms of Service** (`/terms`), real **Privacy Policy** (`/privacy`), and **skeleton loaders** for loading images/data states (no spinners-only, no layout jumps).
+
+### C. UX & UI Craft Gate (`rules/ux-design-rules.md` + `rules/ui-design-rules.md`)
+- **Fitts's Law:** Touch targets `>= 44x44px` (`>= 48x48px` on mobile); `>= 8 to 12px` spacing (`16px` mobile) between clickable items.
+- **Hick's Law:** Exactly 1 primary CTA per screen state (`Plan Your Visit` or `@jims_delhi_club`).
+- **Progressive Disclosure:** Keep main view calm; reveal extra verification notes, press citations, and allergen details via clean accordions/expandables or tabs.
+- **Jakob's Law:** Standard top nav (logo top-left links to `/`), standard hamburger drawer on mobile, `Escape` closes drawers, standard underline links, visible focus rings.
+- **Miller's Law:** Chunk nav and lists into `3 to 5` items (strict ceiling `7`).
+- **Grayscale + Double Whitespace + HSB:** Build layout hierarchy in grayscale first, double vertical padding/margins (`line-height: 1.5 to 1.75`), restrict palette to warm neutrals + **one storefront green hue (`#1B4332`) in HSB-derived shades**, plus one restrained burnt-orange action accent (`#C85A17`, honoring Jim's real orange interior) used sparingly.
+- **Text on Images:** Never use raw text directly over busy photography and never use frosted-glass blur. Use a full-image dark overlay (`rgba(16, 42, 31, 0.45)`), an opaque solid box, or a subtle floor fade.
+- **Paired Hierarchy:** Only ONE all-out "up-pop" title per page (`<h1>`); balance all other headings/labels with up-pop + down-pop levers.
 
 ---
 
 ## Codex Build Workflow
-1. Read `context.md`, `arch.md`, `plan.md`, and inspect every file in `sample/` (including viewing the `.png` screenshots).
-2. Scaffold `Vite + React + TypeScript + Tailwind CSS v4` right inside this repo root (keep existing `.md` files and `sample/` intact!).
-3. Put all typed facts and verification badges inside `src/data/jimsData.ts`.
-4. Download & optimize royalty-free food photos into `public/images/` and record photographer credits for the footer.
-5. Build modular components matching `arch.md` (`Navbar`, `Hero`, `Ticker`, `About`, `MenuPreview`, `HowItWorks`, `TrustStrip`, `VisitUs`, `Footer`).
-6. Run `npm run build`, inspect mobile (`390×844`) and desktop (`1440×900`) renders, fix any layout/contrast issues, and tick off completed items in `plan.md`.
-7. Update `README.md` with exact deployed URL & final run commands, and update Part C of `answer.md` with your real build notes.
+1. Read `context.md`, `arch.md`, `plan.md`, all 3 files in `rules/`, and inspect every file in `sample/` (including both `.png` screenshots).
+2. Scaffold `Vite + React + TypeScript + Tailwind CSS v4` in this repo root (keep `.md` docs, `rules/`, and `sample/` intact). Do **NOT** install `lucide-react`.
+3. Create typed data in `src/data/jimsData.ts` with verification status tags (`verified` / `reported` / `historical` / `conflicting`).
+4. Download royalty-free food photos from the verified links in `context.md`, convert to `.webp` inside `public/images/`, add explicit `width`/`height`, and wire **skeleton loaders** during image load.
+5. Build clean routes: **`/`** (main editorial site), **`/terms`** (Terms of Service), and **`/privacy`** (Privacy Policy).
+6. Run the **30-item Anti-AI audit**, **5 UX Laws checklist**, and **UI Design 10-step checklist** from `rules/` before finishing.
+7. Run `npm run build`, visually verify `375px`, `390px`, `768px`, `1024px`, and `1440px` viewports, tick off `plan.md`, and update `README.md` + Part C of `answer.md`.

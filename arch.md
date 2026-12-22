@@ -1,6 +1,6 @@
-# Architecture — Jim's Delhi Club Concept Website
+# Architecture: Jim's Delhi Club Concept Website
 
-> **Principle:** Simple, fast, honest, mobile-first, zero fake backend features. This is an editorial hospitality showcase for a small walk-in street-food counter in Dundee — not an e-commerce app.
+> **Principle:** Simple, fast, honest, mobile-first, flat editorial craft. Zero fake backend features, zero generic AI-template aesthetics, and 100% aligned with `rules/`.
 
 ---
 
@@ -8,14 +8,15 @@
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| **Framework** | **Next.js (App Router)** *or* **Vite + React + TypeScript** | Vite + React + TypeScript + Tailwind gives ultra-fast builds, zero SSR headaches, and effortless static hosting on Vercel/Netlify (ideal for a 24-hour intern challenge). Next.js is also fine if preferred — stick to **one** cleanly. |
-| **Styling** | **Tailwind CSS v4** (with semantic CSS custom properties in `src/index.css`) | Fast iteration, crisp design tokens, responsive utilities, clean print/focus styles. |
-| **Motion** | **Framer Motion** (subtle reveals + drawer transitions) or lightweight CSS transitions | Respects `prefers-reduced-motion`, mirrors the refined calm pacing inspired by `/sample`. |
-| **Icons** | **lucide-react** | Consistent thin-stroke icons (`MapPin`, `Clock`, `Instagram`, `ArrowUpRight`, `ShieldCheck`, `Utensils`, `X`, `Menu`). |
-| **Typography** | **Google Fonts** — editorial display serif (e.g., `Fraunces` or `Playfair Display`) + clean geometric/humanist sans (e.g., `Plus Jakarta Sans` or `DM Sans`) | Pairs Burma Burma-inspired editorial warmth with sharp modern legibility on mobile. |
-| **Data** | Static typed TypeScript module (`src/data/jimsData.ts`) | Easy to update monthly menu items, hours, and verification flags in one place without touching UI components. |
-| **Images** | Local optimized `.webp` files in `public/images/` sourced from **Unsplash / Pexels** (royalty-free) | Zero broken hotlinks, predictable aspect ratios, fast LCP, honest "illustrative imagery" captions. |
-| **Hosting** | **Vercel** or **Netlify** | One-click GitHub deploy, HTTPS, instant preview URLs for mobile QA & submission. |
+| **Framework** | **Vite + React + TypeScript** | Fast builds, strict typing, effortless static hosting on Vercel/Netlify. |
+| **Routing** | **React Router** (`/` + `/terms` + `/privacy`) | Required for real Terms of Service and Privacy Policy pages (Anti-AI Rules #28 and #29). Use SPA fallback rewrite on host (`vercel.json` / `_redirects`). |
+| **Styling** | **Tailwind CSS v4** (semantic CSS tokens in `src/index.css`) | Crisp design tokens, flat hairline borders, zero heavy shadows, sharp/tight radii (`0px to 4px`). |
+| **Motion** | Lightweight CSS transitions (minimal color/underline only) | Respects `prefers-reduced-motion`, zero gratuitous hover lifts, scales, or animated arrows (Anti-AI Rules #17 and #18). |
+| **Icons** | **Minimal bespoke inline SVG only** (hamburger, close) or clean text labels | **NO `lucide-react`**, NO sparkle icons, NO emojis, NO checkmark bullets (Anti-AI Rules #13 to #16). |
+| **Typography** | **Google Fonts: `Source Serif 4` + `Source Sans 3`** *(or `Fraunces` + `Figtree`)* | Zero `Inter`, `Geist`, or `Space Grotesk` (Anti-AI Rule #27). Explicitly endorsed by `rules/ui-design-rules.md` Rule #11. Slight negative tracking (`-0.015em`) on large headings. |
+| **Data** | Static typed module (`src/data/jimsData.ts`) | One source of truth for facts, verification statuses, menu clues, and conflicting hours. |
+| **Images** | Local optimized `.webp` in `public/images/` (Unsplash / Pexels royalty-free) + **skeleton placeholders** | Explicit `width`/`height` prevents CLS, skeleton loaders handle loading smoothly (Anti-AI Rule #30). |
+| **Hosting** | **Vercel** or **Netlify** | HTTPS, instant preview URLs, easy SPA rewrites for `/terms` and `/privacy`. |
 
 ---
 
@@ -24,94 +25,127 @@
 ```text
 jims-delhi-club/
 ├── README.md                  # Summary, setup, run, build, deploy & repo guide
-├── plan.md                    # End-to-end execution roadmap (24h timeline)
-├── agent.md                   # Instructions for Codex / AI coding agents
-├── arch.md                    # This file (architecture, tokens, components, data)
+├── plan.md                    # End-to-end execution roadmap
+├── agent.md                   # Binding instructions for Codex / AI coding agents
+├── arch.md                    # This file (architecture, tokens, routes, data schema)
 ├── answer.md                  # Assignment answers & build note draft
 ├── context.md                 # Full verified research dossier & image sources
-├── sample/                    # Burma Burma UI/UX reference screenshots & audit
-│   ├── burmaburma-ui-ux.md    # Structured UI/UX breakdown & adaptation guide
-│   └── *.png                  # Reference screenshots (for inspiration ONLY)
-├── assets/                    # Optional downloaded royalty-free images / favicon drafts
-└── (web app — created during Build phase)
+├── rules/                     # Enforceable design & anti-AI-look rule sets
+│   ├── anti-ai-look-rules.md  # 30 banned AI tells (highest visual veto)
+│   ├── ux-design-rules.md     # Laws of UX constraints (Fitts, Hick, etc.)
+│   └── ui-design-rules.md     # Erik D. Kennedy's 14 UI craft rules
+├── sample/                    # Burma Burma UI/UX reference (inspiration ONLY)
+│   ├── burmaburma-ui-ux.md
+│   ├── burmaburma-desktop-hero.png
+│   └── burmaburma-notice-board.png
+├── assets/                    # Staging folder for royalty-free images / favicon
+└── (web app created during Build phase)
     ├── index.html
     ├── package.json
-    ├── vite.config.ts
+    ├── vercel.json            # SPA rewrite for /terms and /privacy
     ├── public/
+    │   ├── _redirects         # Netlify SPA rewrite fallback
     │   └── images/            # Optimized royalty-free food imagery (.webp)
     └── src/
         ├── main.tsx
-        ├── index.css          # Theme variables, typography scale, grain/utilities
+        ├── index.css          # HSB-derived tokens, typography, flat rules, skeletons
         ├── data/
-        │   └── jimsData.ts    # Typed facts, hours (with conflict note), menu clues, sources
+        │   └── jimsData.ts    # Typed facts, hours (conflict flagged), menu clues, sources
         ├── components/
-        │   ├── Navbar.tsx     # Minimal sticky header + mobile slide-over drawer
-        │   ├── Hero.tsx       # Full-bleed warm editorial hero + honest status pill
-        │   ├── Ticker.tsx     # Subtle marquee / strip: Walk-In Only · Stobswell · FSA Pass
-        │   ├── About.tsx      # Split editorial story (Jim Ferrie, 2021, Albert St vibe)
-        │   ├── MenuPreview.tsx# Filterable rotating board preview (Clearly labelled illustrative)
-        │   ├── HowItWorks.tsx # 3–4 crisp cards (No bookings, ~4 seats, No apps, Sells out fast)
-        │   ├── VisitUs.tsx    # Address, copy-address, Maps link, hours + Instagram alert
-        │   ├── TrustStrip.tsx # FSA Pass (14 May 2026), Press mentions (Courier/Skinny/Harden's)
-        │   ├── Footer.tsx     # Clean multi-column footer + concept disclaimer + photo credit
-        │   └── ConceptBadge.tsx # Unobtrusive "Concept site — not official" disclosure modal/bar
+        │   ├── Layout.tsx     # Notice strip + sticky Navbar + Footer + skip link
+        │   ├── Navbar.tsx     # Standard top nav (<=5 links, logo top-left -> /, mobile drawer)
+        │   ├── Footer.tsx     # Deep green footer with /terms, /privacy, credit, disclaimer
+        │   ├── SkeletonImage.tsx # Aspect-locked image wrapper with calm skeleton loader
+        │   ├── Hero.tsx       # Asymmetric editorial hero with dark scrim/overlay on photo
+        │   ├── Ticker.tsx     # Subtle flat text strip (no dot grids, no emojis, no icons)
+        │   ├── About.tsx      # 50/50 split story (James Ferrie, 2021, Stobswell)
+        │   ├── MenuPreview.tsx# Filterable hairline ledger list (no 3-card row / no bento)
+        │   ├── HowItWorks.tsx # 2x2 hairline grid or 4-row ledger (no 3-card row, no left stripes)
+        │   ├── TrustStrip.tsx # Editorial press ledger + FSA Pass (14 May 2026) + accordion notes
+        │   └── VisitUs.tsx    # Address, copy button, Maps link, hours table, conflict note
+        ├── pages/
+        │   ├── HomePage.tsx
+        │   ├── TermsPage.tsx  # Real Terms of Service (Anti-AI Rule #28)
+        │   └── PrivacyPage.tsx# Real Privacy Policy (Anti-AI Rule #29)
         └── App.tsx
 ```
 
 ---
 
-## 3. Visual Design System (Original — Inspired by `/sample` + Real Shop Colours)
+## 3. HSB-Derived Color System & Flat Surface Rules
 
-Burma Burma's **editorial elegance, cream warmth, framed photography, thin dividers, and calm pacing** meet Jim's Delhi Club's **actual Dundee storefront personality** (green exterior, orange & blue interior):
+Honouring both **Jim's real Albert Street storefront colours** and **rules/ui-design-rules.md Rule #4 (single primary hue in HSB + restrained action accent)** plus **rules/anti-ai-look-rules.md Rules #1 to #12**:
 
-| Token | Role | Suggested Hex | Notes |
+| Token | Role | Value | HSB Rationale / Constraint |
 | --- | --- | --- | --- |
-| `--bg-cream` | Primary page canvas | `#F6F1E7` | Warm paper ground (editorial calm) |
-| `--bg-surface` | Cards / subtle bands | `#EFE7D8` | Tonal elevation instead of heavy drop shadows |
-| `--brand-green` | Storefront primary accent (hero, dark bands, footer) | `#1B4332` | Honours Jim's real **green exterior** on Albert Street |
-| `--brand-green-deep` | Dark ink/deep band | `#102A1F` | High-contrast dark anchor |
-| `--brand-orange` | Warmth & spice highlight (badges, active pills, underlines) | `#D96B27` | Honours Jim's **orange interior** + Delhi street heat |
-| `--brand-blue` | Secondary playful pop (verification tag, subtle border/chip) | `#1F5F8B` | Honours Jim's **blue interior** (use sparingly) |
-| `--ink-primary` | Body & heading text on cream | `#1D1B18` | Warm charcoal, WCAG AA+ contrast |
-| `--ink-muted` | Captions, disclaimers, metadata | `#5A554C` | >= 4.5:1 contrast on `#F6F1E7` |
-| `--border-hairline` | Editorial rules & card dividers | `#D9CEBA` | Thin `1px` architectural lines |
+| `--bg-paper` | Primary page canvas | `#F6F1E7` | Warm paper off-white (never flat `#FFFFFF`) |
+| `--bg-surface` | Alternate band / subtle fill | `#ECE5D6` | Desaturated warm tint for tonal separation |
+| `--bg-skeleton` | Skeleton loader base | `#E2D9C6` | Low-contrast pulse (respects `prefers-reduced-motion`) |
+| `--brand-green-900` | Footer, deepest dark ink | `#102A1F` | Storefront green hue (`154°`), high contrast |
+| `--brand-green-700` | Primary storefront green | `#1B4332` | Core hue (`154°`) matching Jim's green exterior |
+| `--brand-green-100` | Quiet subtle band / tag bg | `#DDE6E0` | Desaturated green tint (never washed-out pastel) |
+| `--accent-orange` | Primary action CTA highlight | `#C85A17` | Restrained warm burnt orange (`23°`), Jim's interior nod; used sparingly on key actions |
+| `--accent-orange-hover` | Action hover state | `#A94910` | Darker brightness only, zero glow or scale |
+| `--ink-primary` | Body & heading ink | `#1D1C19` | Warm charcoal (`>= 12:1` on `#F6F1E7`) |
+| `--ink-muted` | Captions, metadata, labels | `#57524A` | `>= 6.5:1` on `#F6F1E7` (WCAG AA+) |
+| `--border-hairline` | Structural lines & card edges | `#CFC5B2` | `1px solid`, flat elevation (no heavy drop shadows) |
 
-**Typography:**
-- **Display Serif:** `Fraunces` (optical size, expressive editorial curves for hero & section titles) — gives warmth and personality without feeling stiff or corporate.
-- **Body / UI Sans:** `Plus Jakarta Sans` (weights 400, 500, 600, 700) — ultra-readable on phone screens for hours, prices, and disclaimers.
-- **Optional Mono/Label Accent:** `DM Mono` or uppercase tracked sans (`tracking-[0.14em] text-xs`) for small editorial eyebrows (`72 ALBERT STREET · STOBSWELL`), verification tags, and dates.
-
----
-
-## 4. Page Information Architecture & Scroll Rhythm
-
-Single-page responsive scroll (with clean anchor links `#story`, `#menu`, `#how-it-works`, `#visit`) — ideal for a compact single-location deli where every visitor needs the same core facts quickly:
-
-1. **Top Notice Strip (subtle, slim):** `Concept website for Logout Spells · Not affiliated with Jim's Delhi Club` (honest ground rule).
-2. **Sticky Navbar:** Wordmark (`Jim's Delhi Club`), 3–4 links (`Story`, `Menu`, `How It Works`, `Visit`), and single high-contrast CTA button (`@jims_delhi_club ↗`). Mobile collapses into a clean full-height drawer.
-3. **Hero (Above the Fold):** Full-bleed or asymmetric editorial split — rich food photography (with subtle caption: *Illustrative photo*), expressive serif headline capturing Indian-Scottish street food in Stobswell, concise subcopy (`Walk-in micro-deli · Green shopfront, big Delhi-Dundee flavour`), two CTAs (`Plan Your Visit` primary, `Past Menu Clues` secondary), and honest metadata line (`72 Albert St, DD4 6QH · Walk-in only`).
-4. **Editorial Ticker / Fact Ribbon:** `WALK-IN ONLY` · `~4 COUNTER SEATS` · `NO DELIVERY APPS` · `ROTATING MONTHLY BOARD` · `FSA PASS · MAY 2026`.
-5. **Our Story (`#story`):** Grounded in verified press — James Ferrie, lockdown meal kits → late-2021 Albert Street shop, Stobswell community spirit, green storefront / orange & blue interior. Zero invented anecdotes!
-6. **Signature Formats & Rotating Menu Preview (`#menu`):**
-   - Clear banner: **`Past Favourites & Illustrative Board`** — *"Jim rotates his concise menu regularly (often monthly). Check @jims_delhi_club for today's live dishes & prices."*
-   - Filter tabs (`All`, `Handhelds`, `Curries & Specials`, `Sides & Drinks`) with smooth layout transition.
-   - Editorial menu list/cards with thin hairline dividers (name, honest description clue, `Historical clue` or `~£6.50 reported` badge, dietary hint).
-7. **Before You Queue (`#how-it-works`):** 4 clean tactile cards answering first-timer friction points:
-   - *Walk-ins Only* (no reservations)
-   - *Tiny Counter* (~4 wooden stools, mostly takeaway)
-   - *No Delivery Apps* (not on Deliveroo / Just Eat / Uber Eats)
-   - *Sells Out Fast* (turn up early, watch Instagram)
-8. **Press & Trust Band:** Clean typographic citations (*The Courier*, *The Skinny*, *Harden's*) + verified **Food Standards Agency / Dundee City Council "Pass"** badge (inspected **14 May 2026**) + carefully hedged Google rating note (*~5.0 reported — verify live on Maps*).
-9. **Visit Us (`#visit`):** Two-column layout:
-   - Left: Address (`72 Albert Street, Dundee, DD4 6QH`), **Copy Address** button with toast feedback, **Open in Google Maps ↗** button, **Follow @jims_delhi_club ↗** button, and explicit *No phone/email publicly listed* note.
-   - Right: **Typically Reported Opening Hours** table (Wed–Sat open, Sun–Tue closed) with clear warning badge noting the **Fri 5pm vs 6pm directory conflict** and a prompt to check Instagram before travelling.
-10. **Footer:** Deep storefront green (`#102A1F`) — wordmark, quick links, Stobswell address, `@jims_delhi_club`, concept exercise disclaimer, and royalty-free photo attribution (Unsplash/Pexels).
+**Strict Surface Rules:**
+- **Elevation:** Flat surfaces separated by `1px solid var(--border-hairline)` and tonal background shifts. Zero blurred drop shadows on cards.
+- **Border Radius:** Consistent sharp/tight editorial geometry (`0px` on full bands, `2px` to `4px` on buttons, inputs, image frames). Never `12px` to `24px` pill/blob cards everywhere.
+- **No Forbidden Effects:** Zero gradients on buttons/text, zero radial orbs, zero glassmorphism, zero dot grids, zero colored `border-left` accent stripes.
+- **Text on Images:** Always apply a full-image dark overlay (`rgba(16, 42, 31, 0.45)`), an opaque solid box, or a clean bottom floor fade (`0% -> 55%` dark scrim). Never raw text over busy photos and never frosted blur.
 
 ---
 
-## 5. Data Schema (`src/data/jimsData.ts`)
+## 4. Typography & Hierarchy (`rules/ui-design-rules.md` Rules #9 and #11)
 
-Every claim carries a `status` field so honesty is built into the code itself:
+- **Display Serif:** `Source Serif 4` (weights `500`, `600`, `700`; optical size; `-0.015em` tracking on `<h1>`).
+- **Body & UI Sans:** `Source Sans 3` (weights `400`, `500`, `600`, `700`; matching Adobe Source family; `line-height: 1.6` body).
+- **Hierarchy Discipline:**
+  - Only **one** all-out "up-pop" element per page (`<h1>` in the Hero).
+  - Secondary headings and labels pair up-pop with down-pop (e.g., small uppercase bold wide-tracked eyebrow in muted ink above a calm serif `<h2>`).
+  - Underline reserved strictly for text links.
+  - Resting, hover, and selected states keep **identical** font-size, weight, and case (zero layout jump!).
+  - Copy contains **zero em dashes**, **zero emojis**, and **zero `"It's not X, it's Y"`** phrasing.
+
+---
+
+## 5. Layout Architecture (Anti-AI Compliant)
+
+Avoid 3-cards-in-a-row and bento mosaics. Use calm, asymmetric editorial layouts inspired by Burma Burma's pacing while chunking groups to `3 to 5` items (Miller's Law):
+
+1. **Slim Concept Notice Bar:** Plain tonal bar (`Concept project for Logout Spells. Not the official Jim's Delhi Club website.`).
+2. **Sticky Navbar (`64px` desktop / `56px` mobile, `<= 5` controls):**
+   - Left: Wordmark linking to `/` (`Jakob's Law`).
+   - Center (desktop): `Story`, `Menu`, `Visit`.
+   - Right: Single primary CTA button (`Plan Your Visit` or `@jims_delhi_club`, `>= 44px` tall, `Hick's Law`).
+   - Mobile: Standard hamburger button (`48x48px`) opening a full-height green drawer with `Escape` close support.
+3. **Hero (`/`):** Asymmetric 2-column split on desktop (left: single all-out `<h1>`, concise copy, 1 solid primary CTA + 1 quiet underline secondary link; right: `SkeletonImage` food photo with subtle caption *"Illustrative photography"*).
+4. **Fact Strip:** Hairline-bordered horizontal strip separated by middle dots (`Walk-in only`, `Around 4 counter seats`, `No delivery apps`, `FSA Pass: 14 May 2026`).
+5. **Story (`#story`):** 50/50 split grounded strictly in verified press (James Ferrie, lockdown meal kits, late-2021 Albert Street shop, green exterior, orange and blue interior).
+6. **Rotating Menu Preview (`#menu`):**
+   - Honest disclosure banner (flat bordered band, no left stripe) explaining menus rotate and items below are past press clues.
+   - Filter tabs (`All`, `Handhelds`, `Curries`, `Sides and Drinks`, `48px` mobile height, identical footprint across states).
+   - **Hairline Editorial Ledger List** (single column on mobile, clean 2-column tabular ledger on desktop, `1px` bottom borders) showing dish name, clue description, price note, dietary note, and verification tag.
+7. **Before You Queue (`#how-it-works`):** Structured **2-row × 2-column ruled ledger** (4 facts: *Walk-ins only*, *Tiny counter*, *No delivery apps*, *Sells out fast*) separated by thin `1px` lines. Zero icon clutter, zero 3-card row.
+8. **Press and Hygiene Verification:** Clean horizontal typographic ledger citing *The Courier*, *The Skinny*, *Harden's*, and **FSA / Dundee City Council Pass (14 May 2026)**, plus a progressive-disclosure `<details>` accordion for the full *"Verified vs. needs checking"* source breakdown.
+9. **Visit Us (`#visit`):** 2-column split:
+   - Left: Address (`72 Albert Street, Dundee, DD4 6QH`), `Copy Address` button (with clean inline confirmation), `Open in Google Maps` link, `@jims_delhi_club` link, and explicit *no phone or email publicly listed* note.
+   - Right: Ruled opening hours table clearly flagging the **Friday 17:00 vs 18:00 directory conflict** and advising visitors to check Instagram before travelling.
+10. **Footer (`#102A1F`):** Wordmark, short navigation (`Story`, `Menu`, `Visit`, `Terms of Service`, `Privacy Policy`), concept disclaimer, and Unsplash/Pexels photography attribution.
+
+---
+
+## 6. Legal Pages & Skeleton Loaders
+
+- **`/terms` (`TermsPage.tsx`):** Clean editorial legal page covering concept/non-affiliation status, accuracy disclaimer for menu/hours, intellectual property (original code, third-party trademarks belong to Jim's Delhi Club), and external links disclaimer.
+- **`/privacy` (`PrivacyPage.tsx`):** Clean editorial privacy page confirming zero cookies, zero analytics trackers, zero user accounts, zero form submissions stored, and noting external links (Instagram, Google Maps) apply their own privacy policies.
+- **`SkeletonImage.tsx`:** Locks exact aspect ratio (`aspect-[4/3]`, `aspect-[4/5]`), displays a muted `#E2D9C6` skeleton block while downloading, and swaps smoothly once `onLoad` fires so pages never suffer layout shift or blank flashes.
+
+---
+
+## 7. Data Schema (`src/data/jimsData.ts`)
 
 ```ts
 export type VerificationStatus = 'verified' | 'reported' | 'historical' | 'conflicting';
@@ -121,10 +155,9 @@ export interface MenuItem {
   name: string;
   category: 'handhelds' | 'curries' | 'sides-drinks';
   description: string;
-  priceNote?: string;        // e.g. "~£6.50 (reported)"
-  dietaryNote?: string;      // e.g. "Veg option reported"
+  priceNote?: string;
+  dietaryNote?: string;
   status: VerificationStatus;
-  image?: string;
 }
 
 export interface HoursRow {
@@ -134,12 +167,3 @@ export interface HoursRow {
   note?: string;
 }
 ```
-
----
-
-## 6. Quality, Performance & Accessibility Targets
-
-- **Responsive Breakpoints:** Verify cleanly at `375px` (iPhone SE), `390px` (iPhone 14), `768px` (tablet), `1024px` (laptop), and `1440px` (desktop). Zero horizontal scroll (`overflow-x-clip`).
-- **Accessibility:** Semantic HTML landmarks (`header`, `main`, `nav`, `section`, `footer`), `skip to content` link, >= 4.5:1 contrast, visible focus rings, `aria-label` on icon buttons, `prefers-reduced-motion` support, descriptive image `alt` text.
-- **SEO & Social Meta:** Proper `<title>`, `<meta name="description">`, Open Graph tags, clean favicon (SVG monogram `JDC` in storefront green & orange).
-- **Performance:** Local optimized WebP images with explicit `width`/`height` (zero CLS), font `display=swap`, zero bloated libraries.
