@@ -92,7 +92,7 @@ export default function HomePage() {
               </div>
               <div className="fact-row">
                 <span>Typical Price Band</span>
-                <strong>Reported £1 to £10 per item</strong>
+                <strong>{business.reportedPriceBand}</strong>
               </div>
             </div>
 
